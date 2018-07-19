@@ -14,7 +14,7 @@ public function __construct(KineticManager $manager);
 public function __construct(KineticManager $manager, array $args);
 ```
 
-where `MainClass $plugin` will be the plugin main class instance, and `KineticManager $manager` will be the KineticManager that handles the libkinetic logic of the plugin. The additional `$args` is an array of options that will be explained in the [[FQN|Controller#FQN]] section below.
+where `MainClass $plugin` will be the plugin main class instance, and `KineticManager $manager` will be the KineticManager that handles the libkinetic logic of the plugin. The additional `$args` is an array of options that will be explained in the [[FQN|Controller#fqn]] section below.
 
 The first parameter can also use other types; then libkinetic will request this parameter value through the [[KineticAdapter]] interface.
 
