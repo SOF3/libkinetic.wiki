@@ -18,7 +18,7 @@ The whole XML schema should be like this:
       - Children:
         - `<alias>`, `[0, ∞)`: Aliases for the command, _configurable_.
           - Character data: The alias name (configurable).
-    - `[0, ∞)` [[`UiNode`s|UiNode]]. Details are given in the UiNode article.
+    - `[0, ∞)` [[UiNode]]. Details are given in the UiNode article.
     - `<wizard>`, `[0, ∞)`: Defines a [[wizard|Wizard]].
       - Attributes:
         - `id`, required: the _ID_ of the wizard.
