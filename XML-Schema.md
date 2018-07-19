@@ -6,7 +6,7 @@ Special notes:
 The whole XML schema should be like this:
 - The root element is a `<kinetic>`.
   - Attributes:
-    - `namespace`, required: The plugin's namespace used as the prefix for [[FQNs|FQN]] referenced in some nodes below.
+    - `namespace`, required: The plugin's namespace used as the prefix for [[FQNs|Controller#FQN]] referenced in some nodes below.
   - Children:
     - `<include>`, `[0, ∞)`: Includes another kinetic file from the plugin resources folder.
       - Attributes:
