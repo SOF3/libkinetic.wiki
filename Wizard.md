@@ -1,0 +1,1 @@
+A wizard is a reusable [[UiNode]] with input variables (`<param>`) and output variables (`<return>`).
