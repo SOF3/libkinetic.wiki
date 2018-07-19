@@ -33,3 +33,5 @@ There are special formats for the FQN:
 - If an FQN starts with a `\`, it will be used as the class name directly.
 - If an FQN starts with a `!`, it will be prepended with the libkinetic namespace. **The libkinetic source namespace `SOFe\libkinetic\` must not be referenced in the kinetic file directly**, because libkinetic will be shaded in production, while the kinetic file won't be shaded by the virion compiler.
 - Otherwise, it will be prepended with the namespace declared in the root element.
+
+The FQN can be followed by a semicolon `;`, then a string-string map of options for the controller in the format `key=value` delimited by semicolonss. This map of options is the `array $args` in the controller constructor. These options should be very minimal, so libkinetic will not add escape logic for `;` and `=` in the keys or `;` in the values. If you really need to use `=` or `;`, consider designing your own format of escaping characters. Nevertheless, the options are supposed to be very minimal and should not contain such special characters.
