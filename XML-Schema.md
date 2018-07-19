@@ -1,0 +1,33 @@
+Special notes:
+- If an attribute/character data is _configurable_, it can take a value that starts with `config:` followed by a nested config key such that the value is detected dynamically.
+- If an _ID_ starts with a dot `.`, the element must be the direct child of another element with an _ID_. The actual ID will be prepended with the parent element's ID.
+- libkinetic does not require the use of XML namespaces, but if the default (empty) namespace is defined, it will be checked. All elements and attributes described in this document are under the schema `https://rawgit.com/SOF3/libkinetic/master/libkinetic.xsd`; if elements or attributes are under a namespace defined for a separate schema, libkinetic will not be able to handle them (although they can still be handled by libkinetic users through the API).
+
+The whole XML schema should be like this:
+- The root element is a `<kinetic>`.
+  - Attributes:
+    - `namespace`, required: The plugin's namespace used as the prefix for [[FQNs|FQN]] referenced in some nodes below.
+  - Children:
+    - `<include>`, `[0, ∞)`: Includes another kinetic file from the plugin resources folder.
+      - Attributes:
+        - `path`, required: The file path of the kinetic file relative to the resources folder. Can also start with `http://`/`https://` to require an online resource (will be cached), e.g. a GitHub raw link.
+    - `<cont>`, optional, `[0, 1]`: The generic command used for continuing the execution from a UI node.
+      - Ignored in files included with `<include>`.
+      - Attributes:
+        - `name`, required: The command name, _configurable_.
+      - Children:
+        - `<alias>`, `[0, ∞)`: Aliases for the command, _configurable_.
+          - Character data: The alias name (configurable).
+    - `[0, ∞)` [[`UiNode`s|UiNode]]. Details are given in the UiNode article.
+    - `<wizard>`, `[0, ∞)`: Defines a [[wizard|Wizard]].
+      - Attributes:
+        - `id`, required: the _ID_ of the wizard.
+      - Children:
+        - `<param>`, `[0, ∞)`: Defines a parameter variable. The variable is available at the whole `<wizard>` scope.
+          - Attributes:
+            - `name`, required: the name of the parameter.
+            - `type`, optional: the type of the parameter. Will be validated if specified.
+        - `<return>`, `[0, ∞)`: Defines a return variable. Also declares a variable at the `<wizard>` scope.
+          - Attributes:
+            - `name`, required: the name of the return variable.
+            - `type`, optional: the type of the return variable. Will be validated if specified.
