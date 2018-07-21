@@ -1,4 +1,4 @@
-A "flow" refers to a chain of user interface based on consecutive user interaction. How long is a "chain"? It can be a simple command execution with no other user interface components, or it can be a series of UI forms, or it can be a series of commands, UI forms, block clicking, moving, etc.
+A flow is a concept to describe a continuous group of [[UiNode]]s for a specific purpose. To be precise, every UiNode or [[wizard]] containing other nodes, as well as every UiNode directly under the root element, will create a UiFlow when executed. Therefore, there can be subflows under a big flow.
 
 In code, a flow is represented by a `FlowContext` object. It provides the following properties and methods:
 - the user of the flow (can be any CommandSender)
