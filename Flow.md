@@ -14,5 +14,12 @@ Entering in a deeply nested node (in the middle of a nested UiParentNode) is a c
   <series id="series1">
     <series id=".series2">
       <require id="wizard1">
-       
+        <return name="a"/>
+      </require>
       <series id=".series3">
+        <info id=".info"/> <!-- entry point here -->
+      </series>
+    </series>
+  </series>
+</kinetic>
+```
