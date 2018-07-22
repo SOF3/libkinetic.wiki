@@ -16,8 +16,6 @@ public function __construct(KineticManager $manager, array $args);
 
 where `MainClass $plugin` will be the plugin main class instance, and `KineticManager $manager` will be the KineticManager that handles the libkinetic logic of the plugin. The additional `$args` is an array of options that will be explained in the [[FQN|Controller#fqn]] section below.
 
-The first parameter can also use other types; then libkinetic will request this parameter value through the [[KineticAdapter]] interface.
-
 A controller class is instantiated once for each occurrence in the kinetic file. However, it is not recommended that plugins store their data in controller class properties. Instead,
 - temporary flow-specific plugin data should be stored through the UserContext
 - temporary session-specific or global plugin data should be stored in a less volatile object, e.g. the plugin main class (controller classes are considered volatile)
