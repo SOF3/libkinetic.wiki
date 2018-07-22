@@ -26,6 +26,8 @@ The command name and aliases are _configurable_, i.e. you can use the format `co
 
 The command can have arguments, which will be stored into [[flow variables|Variable]]. Each argument has a `name`, which is a _user string_ (i.e. it will be translated by [[KineticAdapter]]'s `getTranslation()` method), and an `as` attribute, which is the variable name that the argument value will get stored into. If less arguments than required are provided by the user, the last variables will not be set. The developer should validate and request the required variables again behind the `<command>`. The argument type will be detected from the variable type. Note that `<command>` `<arg>`s cannot be used to declare variables.
 
+Each argument can have an `adapter` controller attribute that implements the `StringInputAdapter` interface to validate and parse the argument differently. In addition, the command can have an `onCommand` controller attribute that implements the `AsyncRunnable` interface, which is executed after arguments are preprocessed and before the node starts.
+
 ### `<touch>`
 
 ## Entering in a nested flow
