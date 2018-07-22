@@ -21,6 +21,8 @@ The parameter names can be anything syntactically valid. The parameter type hint
 - for KineticManager, the parameter type must reference to the class `SOFe\Libkinetic\KineticManager`
 - for MainClass, the parameter type can be any class or interface extended/implemented by your plugin's main class.
 
+Only the first two parameters will be checked by libkinetic. Developers may include extra optional parameters or mark the first two parameters as optional.
+
 A controller class is instantiated once for each occurrence in the kinetic file. However, it is not recommended that plugins store their data in controller class properties. Instead,
 - temporary flow-specific plugin data should be stored through the UserContext
 - temporary session-specific or global plugin data should be stored in a less volatile object, e.g. the plugin main class (controller classes are considered volatile)
