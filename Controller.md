@@ -16,7 +16,10 @@ public function __construct(KineticManager $manager, array $args);
 
 where `MainClass $plugin` will be the plugin main class instance, and `KineticManager $manager` will be the KineticManager that handles the libkinetic logic of the plugin. The additional `$args` is an array of options that will be explained in the [[FQN|Controller#fqn]] section below.
 
-The parameter type hints must be explicitly declared, while the parameter names can be anything syntactically valid.
+The parameter names can be anything syntactically valid. The parameter type hints must be explicitly declared, with the following rules:
+- for args, the parameter type must be `array`
+- for KineticManager, the parameter type must reference to the class `SOFe\Libkinetic\KineticManager`
+- for MainClass, the parameter type can be any class or interface extended/implemented by your plugin's main class.
 
 A controller class is instantiated once for each occurrence in the kinetic file. However, it is not recommended that plugins store their data in controller class properties. Instead,
 - temporary flow-specific plugin data should be stored through the UserContext
