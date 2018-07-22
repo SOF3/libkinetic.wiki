@@ -9,6 +9,25 @@ In code, a flow is represented by a `FlowContext` object. It provides the follow
 ## Starting a flow
 A flow can be started by executing code (by calling `KineticManager::startFlow($nodeId)`) or by an _entry hook_. There are two predefined types of entry hooks:
 
+### `<command>`
+Example:
+
+```xml
+<series id="foo">
+  <var name="quz" type="int"/>
+  <command name="bar">
+    <alias>qux</alias>
+    <arg name="command.bar.arg.quz" as="quz"/>
+  </command>
+</series>
+```
+
+The command name and aliases are _configurable_, i.e. you can use the format `config:corge.grault`, which will be substituted with the nested element `corge`.`grault` in the plugin config file.
+
+The command can have arguments, which will be stored into [[flow variables|Variable]]. Each argument has a `name`, which is a _user string_ (i.e. it will be translated by [[KineticAdapter]]'s `getTranslation()` method), and an `as` attribute, which is the variable name that the argument value will get stored into. If less arguments than required are provided by the user, the last variables will not be set. The developer should validate and request the required variables again behind the `<command>`. The argument type will be detected from the variable type. Note that `<command>` `<arg>`s cannot be used to declare variables.
+
+### `<touch>`
+
 ## Entering in a nested flow
 Entering in a deeply nested node (in the middle of a nested UiParentNode) is a complicated issue. Let's look at this simplified example:
 
