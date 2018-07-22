@@ -6,6 +6,9 @@ In code, a flow is represented by a `FlowContext` object. It provides the follow
 - a scope of [[variables|Variable]]
 - the parent flow, if any.
 
+## Starting a flow
+A flow can be started by executing code (by calling `KineticManager::startFlow($nodeId)`) or by an _entry hook_. There are two predefined types of entry hooks:
+
 ## Entering in a nested flow
 Entering in a deeply nested node (in the middle of a nested UiParentNode) is a complicated issue. Let's look at this simplified example:
 
