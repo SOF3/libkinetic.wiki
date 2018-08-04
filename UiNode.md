@@ -31,10 +31,11 @@ The onStart handlers of a UiNode are elements in the `<onStart>` element of a Ui
 Executes an `OnStartHandler` controller class.
 
 ### Conditional onStart handler (CoSH)
-There may be up to one CoSH element directly under each UiNode. Multiple CoSHs may be joined and added to the same UiNode by `<or>`, `<xor>` or `<and>`. In addition, each CoSH may have an `invert` attribute that inverts its own output (but not the output of its children; this is different for `<or>` and `<and>` according to de Morgan's theorem).
+Multiple CoSHs may be joined and added to the same UiNode by `<or>`, `<xor>` or `<and>`. In addition, each CoSH may have a `not` attribute that inverts its own output (but not the output of its children; this is different for `<or>` and `<and>` according to de Morgan's theorem).
 
 The topmost CoSH (the one directly under a UiNode) may have an attributes `onTrue` and/or `onFalse`, which determines the behaviour of this onStart handler:
-- `skip` (**default**) skips the _execution_ part of the UiNode, and _still_ executes the _onComplete_ handlers
+- `next` (**default for `onTrue`**) does nothing and approaches to the next `onStart` handler.
+- `skip` (**default for `onFalse`**) skips the _execution_ part of the UiNode, and _still_ executes the _onComplete_ handlers
 - `complete` skips the _exeuction_ part _and_ the _onComplete_ handlers, and approaches to the next node.
 - `exit` terminates the whole libkinetic flow.
 - `break` terminates the innermost subflow. Add the `breakTarget` attribute to specify the parent node ID of the subflow to terminate.
@@ -44,6 +45,9 @@ CoSHs are executed top-down and follow short-circuit rules. That is, if a CoSH u
 Types of CoSHs (in addition to `<or>`, `<xor>` and `<and>`) include:
 
 #### `<hasVar>`
+Checks if a [[flow variable|Variable]] exists, and if it matches a condition.
+
+An attribute `name` specifies the name of the variable to check.
 
 #### `<predicate>`
 
