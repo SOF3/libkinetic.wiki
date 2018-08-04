@@ -1,5 +1,3 @@
-__TOC__
-
 A UiNode is a step in the [[libkinetic flow|Flow]]. The lifecycle of a UiNode is like this:
 - Start: The node's onStart handlers are called.
   - They may bring the node to the completion state directly.
