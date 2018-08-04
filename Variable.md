@@ -1,4 +1,4 @@
-Variables can carry data from one node to another.
+Variables can persist data among nodes in the same flow.
 
 Some nodes provide data outputs, but to use them in other nodes, the node must contain a `<return>` element with these attributes:
 - `name`, required string: the data output name (defined by the node)
