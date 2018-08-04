@@ -31,9 +31,9 @@ The onStart handlers of a UiNode are elements in the `<onStart>` element of a Ui
 Executes an `OnStartHandler` controller class.
 
 ### Conditional onStart handler (CoSH)
-There may be up to one CoSH element directly under each UiNode. Multiple CoSHs may be joined and added to the same UiNode by `<or>`, `<xor>` or `<and>`.
+There may be up to one CoSH element directly under each UiNode. Multiple CoSHs may be joined and added to the same UiNode by `<or>`, `<xor>` or `<and>`. In addition, each CoSH may have an `invert` attribute that inverts its own output (but not the output of its children; this is different for `<or>` and `<and>` according to de Morgan's theorem).
 
-Each CoSH may have an `invert` attribute that inverts their output. The topmost CoSH (the one directly under a UiNode) may have an attribute `onFalse`, which determines the behaviour of this onStart handler:
+The topmost CoSH (the one directly under a UiNode) may have an attribute `onFalse`, which determines the behaviour of this onStart handler:
 - `skip` (**default**) skips the _execution_ part of the UiNode, and _still_ executes the _onComplete_ handlers
 - `complete` skips the _exeuction_ part _and_ the _onComplete_ handlers, and approaches to the next node.
 - `exit` terminates the whole libkinetic flow.
