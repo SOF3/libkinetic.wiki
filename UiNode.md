@@ -30,25 +30,57 @@ The onStart handlers of a UiNode are elements in the `<onStart>` element of a Ui
 ### `<controller>`
 Executes an `OnStartHandler` controller class.
 
-### Conditional onStart handler (CoSH)
-Multiple CoSHs may be joined and added to the same UiNode by `<or>`, `<xor>` or `<and>`. In addition, each CoSH may have a `not` attribute that inverts its own output (but not the output of its children; this is different for `<or>` and `<and>` according to de Morgan's theorem).
-
-The topmost CoSH (the one directly under a UiNode) may have an attributes `onTrue` and/or `onFalse`, which determines the behaviour of this onStart handler:
+### Conditional handler
+Conditional handlers are descirbed in the [conditional handlers](#conditional-handlers) section. The topmost conditional handlers may have the following onTrue/onFalse actions:
 - `next` (**default for `onTrue`**) does nothing and approaches to the next `onStart` handler.
 - `skip` (**default for `onFalse`**) skips the _execution_ part of the UiNode, and _still_ executes the _onComplete_ handlers
 - `complete` skips the _exeuction_ part _and_ the _onComplete_ handlers, and approaches to the next node.
 - `exit` terminates the whole libkinetic flow.
-- `break` terminates the innermost subflow. Add the `breakTarget` attribute to specify the parent node ID of the subflow to terminate.
+- `break` terminates the innermost subflow. Add the `breakTarget` attribute to specify the parent node ID of the subflow to terminate, just like labelled loops in Java.
 
-CoSHs are executed top-down and follow short-circuit rules. That is, if a CoSH under an `<or>` returns a true value, or if a CoSH under an `<and>` returns a false value, the next CoSHs will not be evaluated. Short-circuiting may be disabled by setting the `shortCircuit="false"` attribute on the `<or>`/`<and>`. There is no short-circuit for `<xor>`.
+There may be multiple trees of conditional handlers under the same `<onStart>`, and they will be executed top-down.
 
-Types of CoSHs (in addition to `<or>`, `<xor>` and `<and>`) include:
+## onComplete handler
+The onComplete handlers of a UiNode are elements in the `<onComplete>` element of a UiNode. Each handler can be any of the following.
+
+### `<controller>`
+Executes an `OnCompleteHandler` controller class.
+
+### `<always>`
+`<always action="xxx"/>` is the alias of `<const value="true" ifTrue="xxx"/>` (`<const>` is a conditional handler).
+
+### `<goto>`
+Determines the next node to execute, specified by node ID in the `target` attribute. The next node must be a sibling of the current UiNode or any of its executing parents.
+
+### Conditional handler
+Conditional handlers are described in the [conditional handlers](#conditional-handlers) section. The topmost conditional handlers may have the following onTrue/onFalse actions:
+- `next` (**default for `onFalse`**) does nothing and approaches to the next `onComplete` handler.
+- `start` (**default for `onTrue`**) executes the node again from the _onStart_ handlers.
+- `execute` executes the node again without executing the _onStart_ handlers.
+- `exit` terminates the whole libkinetic flow.
+- `break` terminates the innermost subflow. Add the `breakTarget` attribute to specify the parent node ID of the subflow to terminate, just like labelled loops in Java.
+
+There may be multiple trees of conditional handlers under the same `<onStart>`, and they will be executed top-down.
+
+## Conditional handlers
+Conditional handlers are nodes that can emit either true or false. They may have `onTrue`/`onFalse` attributes determining the behaviour of the currently executing node.
+
+Multiple conditional handlers may be joined and added to the same UiNode by `<or>`, `<xor>` or `<and>`. In addition, each conditional handler may have a `not` attribute that inverts its own output (but not the output of its children; this is different for `<or>` and `<and>` according to de Morgan's theorem).
+
+Conditions are evaluated top-down and follow short-circuit rules. That is, if a condition under an `<or>` returns a true value, or if a CoSH under an `<and>` returns a false value, the next conditions will not be evaluated. Short-circuiting may be disabled by setting the `shortCircuit="false"` attribute on the `<or>`/`<and>`. There is no short-circuit for `<xor>`.
+
+Types of conditions (in addition to the group permissions `<or>`, `<xor>` and `<and>`) include:
 
 #### `<hasVar>`
-Checks if a [[flow variable|Variable]] exists, and if it matches a condition.
+Checks if a [[flow variable|Variable]] exists and is not null.
 
 An attribute `name` specifies the name of the variable to check.
 
 #### `<predicate>`
+Triggers a `UserPredicate` controller specified in the `controller` attribute.
 
 #### `<permission>`
+Checks if the user has the permission in the `name` attribute.
+
+#### `<const>`
+Returns the constant boolean value in the `value` attribute.
