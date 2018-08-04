@@ -11,6 +11,7 @@ There are many types of UiNode.
 - Flow control nodes
   - `<exit>`: the flow should be terminated after this node
   - `<buffer>`: the execution part does nothing at all. Useful for inserting some `onStart`/`onComplete` handlers here.
+  - `<call>`: calls a wizard.
 - UiNode groups: contains other UiNodes inside
   - `<switch>`: Selects one child based on a controller
   - `<series>`: Execute children one by one
@@ -23,19 +24,25 @@ There are many types of UiNode.
   - `<recurForm>`: a CustomForm with recurring elements. Literal elements per iteration. Number of iterations determined by a provider.
   - `<dynForm>`: a complex wizard with a MenuForm whose elements can be added or edited with another CustomForm or deleted.
 
-## onStart handlers
+## onStart handler
 The onStart handlers of a UiNode are elements in the `<onStart>` element of a UiNode. Each handler can be any of the following.
 
 ### `<controller>`
 Executes an `OnStartHandler` controller class.
 
-### `<permission>`
-Checks if the user has the required permission. Provide either a `name` attribute with the permission name or a `predicate` attribute with a UserPredicate [[controller]].
+### Conditional onStart handler (CoSH)
+There may be up to one CoSH element directly under each UiNode. Multiple CoSHs may be joined and added to the same UiNode by `<or>` or `<and>`.
 
-The `onFail` attribute determines the behaviour of this handler:
+Each CoSH may have an `invert` attribute that inverts their output. The topmost CoSH (the one directly under a UiNode) may have an attribute `onFalse`, which determines the behaviour of this onStart handler:
 - `skip` (**default**) skips the _execution_ part of the UiNode, and _still_ executes the _onComplete_ handlers
 - `complete` skips the _exeuction_ part _and_ the _onComplete_ handlers, and approaches to the next node.
 - `exit` terminates the whole libkinetic flow.
 - `break` terminates the innermost subflow. Add the `breakTarget` attribute to specify the parent node ID of the subflow to terminate.
 
-Set the `invert` attribute to `true` to invert the behaviour, i.e. the `onFail` executes only if the user **has** the permission (or the predicate returns **true**).
+Types of CoSHs (in addition to `<or>` and `<and>`) include:
+
+#### `<hasVar>`
+
+#### `<predicate>`
+
+#### `<permission>`
