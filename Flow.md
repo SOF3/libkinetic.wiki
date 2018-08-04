@@ -47,3 +47,12 @@ Entering in a deeply nested node (in the middle of a nested UiParentNode) is a c
   </series>
 </kinetic>
 ```
+
+## Standard flow controls
+Standard flow controls like `if`, `while`, etc. could be implemented through onStart and onComplete handlers.
+
+To implement an `if`, use a conditional onStart handler with `onTrue="next" onFalse="complete"`. If multiple nodes are involved, wrap them with a `<series>` just like multiple statements in an `if` in PHP are wrapped with a pair of `{}`.
+
+To implement a `do`...`while`, use a conditional onComplete handler with `onTrue="start" onFalse="next"`. This is equivalent to a `do{} while($condition)` loop.
+
+To implement a `while`, use a conditional onStart handler with `onTrue="next" onFalse="complete"` and the onComplete handler `<always action="start">`.
