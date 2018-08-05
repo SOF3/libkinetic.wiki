@@ -37,7 +37,7 @@ Conditional handlers are descirbed in the [conditional handlers](#conditional-ha
 - `complete` skips the _exeuction_ part _and_ the _onComplete_ handlers, and approaches to the next node.
 - `restart` rewinds to the first _onStart_ handler and executes themagain.
 - `exit` terminates the whole libkinetic flow.
-- `break` terminates the innermost subflow. Add the `breakTarget` attribute to specify the parent node ID of the subflow to terminate, just like labelled loops in Java.
+- `break` terminates the innermost subflow. Add the `onTrueTarget`/`onFalseTarget` attribute to specify the parent node ID of the subflow to terminate, just like labelled loops in Java.
 
 There may be multiple trees of conditional handlers under the same `<onStart>`, and they will be executed top-down.
 
@@ -60,7 +60,7 @@ Conditional handlers are described in the [conditional handlers](#conditional-ha
 - `execute` executes the node again without executing the _onStart_ handlers.
 - `recomplete` rewinds to the first _onComplete_ handler and executes them again.
 - `exit` terminates the whole libkinetic flow.
-- `break` terminates the innermost subflow. Add the `breakTarget` attribute to specify the parent node ID of the subflow to terminate, just like labelled loops in Java.
+- `break` terminates the innermost subflow. Add the `onTrueTarget`/`onFalseTarget` attribute to specify the parent node ID of the subflow to terminate, just like labelled loops in Java.
 
 There may be multiple trees of conditional handlers under the same `<onStart>`, and they will be executed top-down.
 
