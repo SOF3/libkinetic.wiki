@@ -38,6 +38,7 @@ onStart/onComplete handlers can modify the node state and restart/skip it. The f
   - For _onComplete_: restarts from the first _onComplete_ handler.
 - `skip`: Skips the whole node (skips execution, skips all remaining _onStart_/_onComplete_ handlers), approaches to the next node in the flow. The next node can also be specified using `target`/`ifTrueTarget`/`ifFalseTarget`, which must be a sibling of the current UiNode or an of its executing parents.
 - `break`: Breaks a subflow, skipping any execution and remaining _onStart_/_onComplete_ handlers. The `ifTrueTarget`/`ifFalseTarget` can be used to specify the subflow level to break. By default, it breaks the current UiNode's parent flow.
+- `exit`: Breaks all subflows.
 
 The following nodes are available in both _onStart_ and _onComplete_:
 
