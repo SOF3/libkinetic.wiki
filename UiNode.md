@@ -32,9 +32,10 @@ Executes an `OnStartHandler` controller class.
 
 ### Conditional handler
 Conditional handlers are descirbed in the [conditional handlers](#conditional-handlers) section. The topmost conditional handlers may have the following onTrue/onFalse actions:
-- `next` (**default for `onTrue`**) does nothing and approaches to the next `onStart` handler.
+- `next` (**default for `onTrue`**) does nothing and approaches to the next _onStart_ handler.
 - `skip` (**default for `onFalse`**) skips the _execution_ part of the UiNode, and _still_ executes the _onComplete_ handlers
 - `complete` skips the _exeuction_ part _and_ the _onComplete_ handlers, and approaches to the next node.
+- `restart` rewinds to the first _onStart_ handler and executes themagain.
 - `exit` terminates the whole libkinetic flow.
 - `break` terminates the innermost subflow. Add the `breakTarget` attribute to specify the parent node ID of the subflow to terminate, just like labelled loops in Java.
 
@@ -54,9 +55,10 @@ Determines the next node to execute, specified by node ID in the `target` attrib
 
 ### Conditional handler
 Conditional handlers are described in the [conditional handlers](#conditional-handlers) section. The topmost conditional handlers may have the following onTrue/onFalse actions:
-- `next` (**default for `onFalse`**) does nothing and approaches to the next `onComplete` handler.
+- `next` (**default for `onFalse`**) does nothing and approaches to the next _onComplete_ handler.
 - `start` (**default for `onTrue`**) executes the node again from the _onStart_ handlers.
 - `execute` executes the node again without executing the _onStart_ handlers.
+- `recomplete` rewinds to the first _onComplete_ handler and executes them again.
 - `exit` terminates the whole libkinetic flow.
 - `break` terminates the innermost subflow. Add the `breakTarget` attribute to specify the parent node ID of the subflow to terminate, just like labelled loops in Java.
 
