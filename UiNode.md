@@ -40,11 +40,13 @@ onStart/onComplete handlers can modify the node state and restart/skip it. The f
 - `break`: Breaks a subflow, skipping any execution and remaining _onStart_/_onComplete_ handlers. A `target` can be provided  to specify the flow level to break. By default, it breaks the current UiNode's parent flow.
 - `exit`: Breaks all subflows.
 
+### Common node state handlers
 The following nodes are available in both _onStart_ and _onComplete_:
 
 #### `<controller>`
 Executes an `UiNodeStateHandler` controller class in the `class` attribute.
 
+### onComplete-only handlers
 In addition, the following nodes are allowed in _onComplete_ only:
 
 #### `<always>`
