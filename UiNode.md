@@ -53,7 +53,7 @@ In addition, the following nodes are allowed in _onComplete_ only:
 `<always action="xxx"/>` is equivalent to `<const value="true" ifTrue="xxx"/>` (`<const>` is a conditional handler).
 
 #### `<goto>`
-`<goto target="xx.yy"/>` is equivalent to `<const value="true" ifTrue="goto" ifTrueTarget="xx.yy"/>` (`<const>` is a conditional handler).
+`<goto target="xx.yy"/>` is equivalent to `<const value="true" ifTrue="skip" ifTrueTarget="xx.yy"/>` (`<const>` is a conditional handler).
 
 ### Conditional handlers
 Conditional handlers are nodes that can emit either true or false. They may have `onTrue`/`onFalse` attributes determining the behaviour of the currently executing node, and `onTrueTarget`/`onFalseTarget` attributes indicating their `skip`/`break` behaviour if needed.
