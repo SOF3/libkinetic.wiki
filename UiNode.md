@@ -24,7 +24,7 @@ There are many types of UiNode.
   - `<recurForm>`: a CustomForm with recurring elements. Literal elements per iteration. Number of iterations determined by a provider.
   - `<dynForm>`: a complex wizard with a MenuForm whose elements can be added or edited with another CustomForm or deleted.
 
-## onStart/onComplete handler
+## Node state (onStart/onComplete) handler
 The onStart/onComplete handlers of a UiNode are elements in the `<onStart>`/`<onComplete>` element of a UiNode.
 
 onStart/onComplete handlers can modify the node state and restart/skip it. The following behaviour are available:
@@ -43,7 +43,7 @@ onStart/onComplete handlers can modify the node state and restart/skip it. The f
 The following nodes are available in both _onStart_ and _onComplete_:
 
 #### `<controller>`
-Executes an `NodeStateHandler` controller class.
+Executes an `UiNodeStateHandler` controller class.
 
 In addition, the following nodes are allowed in _onComplete_ only:
 
