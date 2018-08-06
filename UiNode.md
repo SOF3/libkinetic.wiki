@@ -43,7 +43,7 @@ onStart/onComplete handlers can modify the node state and restart/skip it. The f
 The following nodes are available in both _onStart_ and _onComplete_:
 
 #### `<controller>`
-Executes an `UiNodeStateHandler` controller class.
+Executes an `UiNodeStateHandler` controller class in the `class` attribute.
 
 In addition, the following nodes are allowed in _onComplete_ only:
 
