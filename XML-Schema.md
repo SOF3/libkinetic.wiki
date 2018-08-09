@@ -1,9 +1,23 @@
-Special notes:
-- If an attribute/character data is _configurable_, it can take a value that starts with `config:` followed by a nested config key such that the value is detected dynamically.
-- If an _ID_ starts with a dot `.`, the element must be the direct child of another element with an _ID_. The actual ID will be prepended with the parent element's ID.
-- libkinetic does not require the use of XML namespaces, but if the default (empty) namespace is defined, it will be checked. All elements and attributes described in this document are under the schema `https://rawgit.com/SOF3/libkinetic/master/libkinetic.xsd`; if elements or attributes are under a namespace defined for a separate schema, libkinetic will not be able to handle them (although they can still be handled by libkinetic users through the API).
+## Special formatting
+### Configurable
+If an attribute/character data is _configurable_, it can take a value that starts with `config:` followed by a nested config key such that the value is detected dynamically. For example, if the value for a configurable is `config:corge.grault`, libkinetic will look for the key `corge` from the plugin config (`Plugin::getConfig()`, which must be an associative array, then look for the key `grault` inside this associative array.
 
-The whole XML schema should be like this:
+The config search mechanism can be changed by overriding `KineticAdapter::getKineticConfig($key)`.
+
+### ID
+By libkinetic convention, an element's ID is in the form `foo.bar.qux`, i.e. a few parts joined with a dot `.`. An ID usually starts with the parent ID `foo.bar`, then a dot `.`, then its own part `qux`. To make this easier, attributes defining an ID have this special rule:
+
+> If an ID starts with a dot `.`, the element must be the direct child of another element with an _ID_. The actual ID will be prepended with the parent element's ID. For example, if the element with `id="foo.bar"` has a child with `id=".qux"`, the actual ID of the child is `foo.bar.qux`.
+
+### User string
+A user string is an identifier to a message template that will be sent to the user. Specifically, this is usually an ID to a translation.
+
+## Libkinetic XML Schema
+The XML schema of libkinetic is `https://rawgit.com/SOF3/libkinetic/master/libkinetic.xsd`. All elements and attributes described in this wiki are under this schema, unless otherwise specified. Custom elements and attributes defined by plugins should use a separate schema (hence a separate namespace).
+
+Libkinetic's XML parser is xmlns-sensitive. If a document does not specify the empty namespace, the root tag is implicitly `xmlns="https://rawgit.com/SOF3/libkinetic/master/libkinetic.xsd"`.
+
+### Schema description
 - The root element is a `<kinetic>`.
   - Attributes:
     - `namespace`, required: The plugin's namespace used as the prefix for [[FQNs|Controller#fqn]] referenced in some nodes below.

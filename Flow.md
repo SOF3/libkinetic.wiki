@@ -1,52 +1,50 @@
-A flow is a concept to describe a continuous group of [[UiNode]]s for a specific purpose. To be precise, every UiNode or [[wizard]] containing other nodes, as well as every UiNode directly under the root element, will create a UiFlow when executed. Therefore, there can be subflows nested a big flow.
+A flow is a concept to describe a continuous group of [[UiNode]]s for a specific purpose. To be precise, every UiNode or [[wizard]] containing other nodes, as well as every UiNode directly under the root element, will create a flow when executed. Therefore, there can be subflows nested in a big flow.
 
-In code, a flow is represented by a `FlowContext` object. It provides the following properties and methods:
-- the user of the flow (can be any CommandSender)
-- the flow history (which [[UiNode]]s the user has executed) and the ability to go backward (if allowed by the UiNode)
-- a scope of [[variables|Variable]]
-- the parent flow, if any.
+This article describes flows as the whole journey of a user interacting with libkinetic.
 
-## Starting a flow
-A flow can be started by executing code (by calling `KineticManager::startFlow($nodeId)`) or by an _entry hook_. There are two predefined types of entry hooks:
+## Scope
+A flow covers all UiNodes directly under a UiNode group, such as `<series>`. Its user is any valid `CommandSender`, including the console, a player or other sender types.
+
+Each user can only have one executing root flow at a time (with subflows inside this root flow). If a new flow is initiated on the same player, it will be scheduled to start after the current flow has completed. However, if the new flow is initiated with FLAG_EMERGENCY or FLAG_PRIORITY_INFO, the original flow would be put on hold (after the current UiNode of the original flow completes, unless the original flow has the FLAG_DISPOSABLE, which then will be terminated) and allow the new flow to execute first. Nevertheless, this behaviour of "putting on hold" may lead to instability and is not recommended.
+
+## Flow variables
+> Main article: [[Variable]]
+
+A flow represents a variable scope. Variables declared in a flow's scope will retain until the flow terminates.
+
+## Entry
+A flow can be started by explicitly calling the `KineticManager::startFlow()` function or declaring predefined entry hooks on the flow's owner node. The following are the predefined entry hooks:
 
 ### `<command>`
-Example:
+A `<command>` element declares a command to enter a flow starting at the first node under a UiNode group.
 
-```xml
-<series id="foo">
-  <var name="quz" type="int"/>
-  <command name="bar">
-    <alias>qux</alias>
-    <arg name="command.bar.arg.quz" as="quz"/>
-  </command>
-</series>
+The command name can be specified with the `name` attribute, and aliases can be added with `<alias>` child elements. The command name and aliases are _configurable_.
+
+#### Command arguments
+[[Variables|Variable]] can be set using command arguments if a mapping is set with the `<arg>` element. Each `<arg>` has a `name`, which is a _user string_ , and an `as` attribute, which is the variable name that the argument value will get stored into.
+
+Each `<arg>` can also be set as required or optional with the `required="true"`/`required="false"` attribute. If less arguments than required are provided by the user, an error will be sent without initiating the flow. If more than required are provided, the first optional arguments will be set in the order defined in the kinetic file. For example, if the `<args>` are declared as `A b C d E`, where `A`, `C`, `E` are required and `b` ,`d` are optional, and 4 arguments `1 2 3 4` are provided, the variables set are `A=1 b=2 C=3 E=4` and `d` is not set.
+
+There can be controllers to modify the command parsing behaviour. This flowchart shows the whole process of command parsing:
+
 ```
-
-The command name and aliases are _configurable_, i.e. you can use the format `config:corge.grault`, which will be substituted with the nested element `corge`.`grault` in the plugin config file.
-
-The command can have arguments, which will be stored into [[flow variables|Variable]]. Each argument has a `name`, which is a _user string_ (i.e. it will be translated by [[KineticAdapter]]'s `getTranslation()` method), and an `as` attribute, which is the variable name that the argument value will get stored into. If less arguments than required are provided by the user, the last variables will not be set. The developer should validate and request the required variables again behind the `<command>`. The argument type will be detected from the variable type. Note that `<command>` `<arg>`s cannot be used to declare variables.
+(receive command)
+controller: ArgumentAssigner (assigner attribute in <command>, skips to CommandValidator)
+for each <arg> {
+  controller: StringInputAdapter (adapter attribute in <arg>, default: arguments are parsed according to the type attribute in <arg>)
+}
+controller: CommandValidator (validator attribute in <command>)
+(flow is created)
+```
 
 Each argument can have an `adapter` controller attribute that implements the `StringInputAdapter` interface to validate and parse the argument differently. In addition, the command can have an `onCommand` controller attribute that implements the `AsyncRunnable` interface, which is executed after arguments are preprocessed and before the node starts.
 
 ### `<touch>`
 
-## Entering in a nested flow
-Entering in a deeply nested node (in the middle of a nested UiParentNode) is a complicated issue. Let's look at this simplified example:
+## Nested entry
+If an entry hook is deeply nested inside other UiNode groups, only the nodes inside the UiNode containing the entry hook are executed.
 
-```xml
-<kinetic>
-  <series id="series1">
-    <series id=".series2">
-      <require id="wizard1">
-        <return name="a"/>
-      </require>
-      <series id=".series3">
-        <info id=".info"/> <!-- entry point here -->
-      </series>
-    </series>
-  </series>
-</kinetic>
-```
+The nodes in the flow are not allowed to `skip` to any nodes beyond the UiNode. Calling `break` to any of the parent UiNode groups is equivalent to calling `exit`.
 
 ## Standard flow controls
 Standard flow controls like `if`, `while`, etc. could be implemented through onStart and onComplete handlers.

@@ -8,7 +8,7 @@ A UiNode is a step in the [[libkinetic flow|Flow]]. The lifecycle of a UiNode is
   - They may determine the next node to execute. The next node can be another node in the current subflow, or a
 
 There are many types of UiNode.
-- Flow control nodes
+- [[Flow control nodes|Flow]]
   - `<exit>`: the flow should be terminated after this node
   - `<buffer>`: the execution part does nothing at all. Useful for inserting some `onStart`/`onComplete` handlers here.
   - `<call>`: calls a wizard.
@@ -62,7 +62,7 @@ There may be multiple trees of conditional handlers under the same `<onStart>`/`
 
 Multiple conditional handlers may be joined and added to the same UiNode by `<or>`, `<xor>` or `<and>`. In addition, each conditional handler may have a `not` attribute that inverts its own output (but not the output of its children; this is different for `<or>` and `<and>` according to de Morgan's theorem).
 
-Conditions are evaluated top-down and follow short-circuit rules. That is, if a condition under an `<or>` returns a true value, or if a CoSH under an `<and>` returns a false value, the next conditions will not be evaluated. Short-circuiting may be disabled by setting the `shortCircuit="false"` attribute on the `<or>`/`<and>`. There is no short-circuit for `<xor>`.
+Conditions are evaluated top-down and follow short-circuit rules. That is, if a condition under an `<or>` returns a true value, or if a condition under an `<and>` returns a false value, the next conditions will not be evaluated. Short-circuiting may be disabled by setting the `shortCircuit="false"` attribute on the `<or>`/`<and>`. There is no short-circuit for `<xor>`.
 
 Types of conditions (in addition to the group permissions `<or>`, `<xor>` and `<and>`) include:
 
