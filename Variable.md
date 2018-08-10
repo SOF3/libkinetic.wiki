@@ -3,7 +3,6 @@ Variables can persist data among nodes in the same flow.
 Some nodes provide data outputs, but to use them in other nodes, the node must contain a `<return>` element with these attributes:
 - `name`, required string: the data output name (defined by the node)
 - `as`, optional string: your variable name (`A-Za-z0-9`); same as `name` if not specified
-- `type`, optional string: the expected type of the variable. Will be validated in runtime if specified.
 
 ## Variable type
 Variables can have these scalar types:
