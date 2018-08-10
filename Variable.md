@@ -11,7 +11,7 @@ Variables can have these scalar types:
 - `float`
 - `string`
 
-In addition, collections of variables can be held in a set (unordered distinct collection of a specific type), a list (ordered collection of a specific type). They have prefixes `set:` and `list:`, e.g. a set of strings is `set:string`.
+In addition, a list of variables can be held in a list (ordered collection of a specific type). by applying the prefix `list:` to the type, e.g. a list of strings is `list:string`.
 
 Multiple values of different types can be held in a single variable with a string map (`object`). A value in an object can be referenced by a `.`, e.g. `var.str` references the `str` value of the object variable named `var`.
 
