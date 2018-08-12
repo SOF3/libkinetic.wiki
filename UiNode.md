@@ -13,12 +13,12 @@ There are many types of UiNode:
   - `<buffer>`: the execution part does nothing at all. Useful for inserting some `onStart`/`onComplete` handlers here.
   - `<call>`: calls a wizard.
   - `<series>`: Execute children one by one
-  - `<switch>`: Selects one child based on a controller
-  - `<index>`: Equivalent to a `<list>` with a `<switch>`
+  - `<mux>`: Selects one child based on a controller
+  - `<index>`: Equivalent to a `<list>` with a `<mux>`
 - Standard user interface:
   - `<form>`: literal CustomForm
   - `<list>`: dynamic MenuForm
-  - `<info>`: ModalForm, can be combined with `<switch>` to handle yes/no buttons
+  - `<info>`: ModalForm, can be combined with `<mux>` to handle yes/no buttons
 - Advanced user interface:
   - `<recurForm>`: a CustomForm with recurring elements. Literal elements per iteration. Number of iterations determined by a provider.
   - `<dynForm>`: a complex wizard with a MenuForm whose elements can be added or edited with another CustomForm or deleted.
