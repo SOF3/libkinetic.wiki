@@ -5,7 +5,7 @@ Exits in the EXECUTE stage. Under normal circumstances, `<onComplete>` will not 
 Does nothing at all. Useful for fitting `<onStart>` statements in.
 
 ## `<call>`
-Calls the wizard identified in the `id` attribute.
+Calls the wizard identified in the `id` attribute. (May be implemented later due to more complex wizard flow mechanism)
 
 ## `<series>`
 Accepts UiNode child elements. In the EXECUTE stage, a `GroupFlowContext` is created and executes them one by one, unless a node returns a OUTCOME_SKIP with a non-null target.
@@ -16,7 +16,7 @@ Accepts UiNode child elements. Depending on the [[flow variable|Variable]] named
 ## `<index>`
 This node is equivalent to a `<list>` and a `<mux>`. A `<list>` is first displayed with the options inside the mux, then the selected option is executed like an option in a mux as selected by the user in the options.
 
-Accepts a `var` attribute, which would skip the `<list>` and behave like `<mux>` if set (not null).
+Accepts a `var` attribute, which would skip the `<list>` and behave like `<mux>` if set (not null). Each child UiNode needs to have an `indexName` UserString attribute that names 
 
 ## `<form>`
 - For players: Displays a [[CustomForm]] (FormAPI/customui/PocketMine name: `CustomForm`, MCPE network name: `custom_form`) with hardcoded elements.
