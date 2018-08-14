@@ -1,7 +1,7 @@
 ## `<exit>`
 Exits in the EXECUTE stage. Under normal circumstances, `<onComplete>` will not be executed, since the flow exits before reaching the COMPLETE stage.
 
-## `<buffer>`
+## `<buffer>` (alias `<noOp>`)
 Does nothing at all. Useful for fitting `<onStart>` statements in.
 
 ## `<call>`
@@ -10,13 +10,17 @@ Calls the wizard identified in the `id` attribute. (May be implemented later due
 ## `<series>`
 Accepts UiNode child elements. In the EXECUTE stage, a `GroupFlowContext` is created and executes them one by one, unless a node returns a OUTCOME_SKIP with a non-null target.
 
-## `<mux>`
-Accepts UiNode child elements. Depending on the [[flow variable|Variable]] named in the `var`, executes one of the child nodes. The child node is executed in the same scope. If multiple nodes should be executed in the same option, wrap them with a `<series>`, which starts an inner flow scope.
+## `<mux>` (alias `<index>`)
+Accepts `<option>` elements, each of which contains exactly one UiNode. The `<option>` may contain attributes `commandName` and `displayName`. The `commandName` is the mnemonic name of the option used for typing in command. The `displayName` is the formatted and translated option displayed to the user.
+
+Depending on the [[flow variable|Variable]] named in the `var`, one of the options will be executed. If the variable is not set (null), a `<list>` is displayed to let the user define `var`. Each child can have an `indexName` UserString attribute to set the text displayed in the list form.
+
+The option is executed in the same scope. If multiple nodes should be executed in the same option, wrap them with a `<series>`, which starts an inner flow scope.
 
 ## `<index>`
 This node is equivalent to a `<list>` and a `<mux>`. A `<list>` is first displayed with the options inside the mux, then the selected option is executed like an option in a mux as selected by the user in the options.
 
-Accepts a `var` attribute, which would skip the `<list>` and behave like `<mux>` if set (not null). Each child UiNode needs to have an `indexName` UserString attribute that names 
+Accepts a `var` attribute, which would skip the `<list>` and behave like `<mux>` if set (not null). Each child UiNode needs to have an `indexName` UserString attribute, which is used in the `<list>` part.
 
 ## `<form>`
 - For players: Displays a [[CustomForm]] (FormAPI/customui/PocketMine name: `CustomForm`, MCPE network name: `custom_form`) with hardcoded elements.
