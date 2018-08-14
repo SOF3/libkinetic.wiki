@@ -17,20 +17,15 @@ Depending on the [[flow variable|Variable]] named in the `var`, one of the optio
 
 The option is executed in the same scope. If multiple nodes should be executed in the same option, wrap them with a `<series>`, which starts an inner flow scope.
 
-## `<index>`
-This node is equivalent to a `<list>` and a `<mux>`. A `<list>` is first displayed with the options inside the mux, then the selected option is executed like an option in a mux as selected by the user in the options.
-
-Accepts a `var` attribute, which would skip the `<list>` and behave like `<mux>` if set (not null). Each child UiNode needs to have an `indexName` UserString attribute, which is used in the `<list>` part.
-
 ## `<form>`
-- For players: Displays a [[CustomForm]] (FormAPI/customui/PocketMine name: `CustomForm`, MCPE network name: `custom_form`) with hardcoded elements.
-- For non-players: Each element is displayed as a separate `/cont` step. Just typing `/cont` will use the default value.
+Displays a [[CustomForm]] with hardcoded elements.
+- For players: Displays a [[CustomForm]].
 
 For each element with an `id` attribute, a return with the name as the `id` and the value as the element value.
 
 ## `<list>`
-- For players: Displays a list form (FormAPI/customui name: `SimpleForm`, PocketMine name: `MenuForm`, MCPE network name: `form`).
-- For non-players: Displays a list of options, can be chosen through `/cont <option ID>`.
+- For players: Displays a list form (FormAPI/Steadfast2 name: `SimpleForm`, PocketMine name: `MenuForm`, MCPE network name: `form`).
+- For non-players: Displays a list of options, can be chosen through `cont <option ID>`.
 
 The list form has three parts: a `<before>` header, a dynamic list and an `<after>` footer.
 
@@ -43,7 +38,7 @@ If the `autoSelect` attribute is `true`, and there is only one option, it is aut
 If the `autoSelect` attribute is `true`, and the provider provides no options, it is automatically cancelled.
 
 ## `<info>`
-Displays a modal form (FormAPI name: `ModalForm`, customui name: `ModalWindow`, PocketMine name: `ModalForm`, MCPE network name: `modal`).
+Displays a modal form (FormAPI name: `ModalForm`, Steadfast2 name: `ModalWindow`, PocketMine name: `ModalForm`, MCPE network name: `modal`).
 
 ## `<recurForm>`
 A recurring [[CustomForm]]. The elements are hardcoded and displayed repeatedly, and each recurrence maps to one value provided by the controller `provider` (`ListProvider`).
