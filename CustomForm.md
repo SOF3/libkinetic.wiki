@@ -11,13 +11,39 @@ For non-players: Sends a line containing data in the `text` attribute.
 ### `<input>`
 For players: Similar to `<label> <input type="text">` in HTML. The `text` UserString attribute is displayed in the label. The `placeholder` UserString attribute is displayed as gray text in the input if there is no input. The `default` attribute is set as the default string as-is.
 
-For non-players: Sends two lines:
+For non-players: Sends these lines:
 ```
 Please answer: TEXT
 Type this command: CONT_NAME <PLACEHOLDER>`
 Default: DEFAULT
 ```
 
-`CONT_NAME` is the detected preferred name for the cont command. `TEXT` is the `text` UserString attribute. `PLACEHOLDER` is the `placeholder` UserString attribute, or "answer" if not set. The last line is only displayed if the `default` attribute is set, and the `default` value will be used if the user runs the cont command without arguments.
+`CONT_NAME` is the detected preferred name for the cont command. `TEXT` is the `text` UserString attribute. `PLACEHOLDER` is the `placeholder` UserString attribute, or "answer" if not set. The last line is only displayed if the `default` attribute is set, and the `default` value will be used if the user runs the cont command without arguments. 
 
+`default` is an empty string if no `default` is provided.
 
+### `<toggle>`
+For players: Displays the `text` UserString attribute, followed by a toggle whose default state is set by the `default` boolean attribute.
+
+For non-players: Sends these lines:
+```
+Please answer: TEXT
+Type this command: CONT_NAME [true|false]
+Default: DEfAULT
+```
+
+The `default` attribute is `false` if not provided.
+
+### `<slider>`
+For players: Displays the `text` UserString attribute, followed by a slider that ranges from `min` float attribute to `max` float attribute. If `step` float attribute is zero, the slider is continuous; otherwise, only `min + n_step` (where `n_step` is a multiple of `step`) values are allowed. The default state is set by the `default` float attribute.
+
+For non-players: Sends these lines:
+```
+Please answer: TEXT (MIN - MAX)
+Type this command: CONT_NAME <answer>
+Default: DEFAULT
+```
+
+The `step` attribute is not displayed, but will be validated together with the bounds when an input has been received.
+
+The `default` float attribute is set as `min` by default. The `step` attribute is set as 0 by default.
