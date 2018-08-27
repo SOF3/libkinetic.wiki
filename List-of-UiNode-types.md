@@ -33,18 +33,25 @@ The header and footer behave like an `<index>`. The inner nodes, just like those
 
 The contents of the dynamic list are provided by the controller in the `provider` attribute(`IconListProvider`/`ListProvider`). The value is returned as `option`.
 
-If the `autoSelect` attribute is `true`, and there is only one option, it is automatically clicked.
+If the `autoSelect` attribute is `true`, and there is only one option, it is automatically clicked. If the `autoSelect` attribute is `true`, and the provider provides no options, it is automatically cancelled.
 
-If the `autoSelect` attribute is `true`, and the provider provides no options, it is automatically cancelled.
+The default value can be set in the variable indicated by the `defaultVar` attribute. This value will not be validated. It cannot be used to trigger `<before>` or `<after>` nodes.
 
 ## `<info>`
-Displays a modal form (FormAPI name: `ModalForm`, Steadfast2 name: `ModalWindow`, PocketMine name: `ModalForm`, MCPE network name: `modal`).
+- For players: Displays a modal form (FormAPI name: `ModalForm`, Steadfast2 name: `ModalWindow`, PocketMine name: `ModalForm`, MCPE network name: `modal`).
+- For non-players: Display the texts and allows two choices `cont y` and `cont n`. Can be aliased.
+
+The modal form has a `title` and a `synopsis`, both of which are UserString attributes. There can be two followup actions, as specified by the `<yes>` and `<no>` UiNodes, acting like a `<mux>`.
+
+The `<yes>` and `<no>` nodes have a format similar to `<index>` `<option>`s: a `commandName` string attribute (default `y`/`n`), a `displayName` UserString attribute (default `libkinetic.modal.yes`/`libkinetic.modal.no`, by default resolving into `Yes`/`No`) and a UiNode inside.
+
+While ModalForm cannot be cancelled in clients (for players), in non-player interface, the flow can still be cancelled if the user does not respond to the node within the timeout. Hence, the `timeout`, `onCancel` and `onCancelTimeout` attributes are still accepted in `<info>`.
 
 ## `<recurForm>`
 A recurring [[CustomForm]]. The elements are hardcoded and displayed repeatedly, and each recurrence maps to one value provided by the controller `provider` (`ListProvider`).
 
 ## `<dynForm>`
-This is a complex structure list creator. Its UI for players has two windows:
+This is a complex structure list creator. The 
 
 - Item list: a `<list>` displaying the options
   - `<before>`
