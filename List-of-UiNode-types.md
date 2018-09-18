@@ -37,6 +37,8 @@ If the `autoSelect` attribute is `true`, and there is only one option, it is aut
 
 The default value can be set in the variable indicated by the `defaultVar` attribute. This value will not be validated. It cannot be used to trigger `<before>` or `<after>` nodes.
 
+It is safe to set flow variables in the provider implementation and reference them in the `title` and `synopsis` attributes.
+
 ## `<info>`
 - For players: Displays a modal form (FormAPI name: `ModalForm`, Steadfast2 name: `ModalWindow`, PocketMine name: `ModalForm`, MCPE network name: `modal`).
 - For non-players: Display the texts and allows two choices `cont y` and `cont n`. Can be aliased.
